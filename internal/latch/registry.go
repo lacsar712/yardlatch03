@@ -13,6 +13,7 @@ func NewRouteRegistry() *RouteRegistry {
 
 func (r *RouteRegistry) Put(key, val string) {
 	r.mu.Lock()
+	defer r.mu.Unlock()
 	r.m[key] = val
 }
 
